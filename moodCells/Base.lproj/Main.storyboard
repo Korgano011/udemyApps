@@ -1,24 +1,130 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="cL3-49-fqI">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
-        <scene sceneID="tne-QT-ifu">
+        <!--Mood Cells-->
+        <scene sceneID="PgQ-SE-5jJ">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                <tableViewController id="XIA-HN-dAz" customClass="TableViewController" customModule="moodCells" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Djn-pD-6bv">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="colorCell" id="acP-3d-86n">
+                                <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="acP-3d-86n" id="4qY-H4-Epe">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="XIA-HN-dAz" id="970-vS-D4b"/>
+                            <outlet property="delegate" destination="XIA-HN-dAz" id="W9P-ML-nm2"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Mood Cells" id="YE0-k7-Jgt">
+                        <centerItemGroups>
+                            <barButtonItemGroup customizationDisposition="fixed" id="Ci8-G8-LQt">
+                                <barButtonItems>
+                                    <barButtonItem systemItem="add" id="1DZ-8e-Ggf">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="CKN-F6-Bzo"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                            <barButtonItemGroup customizationDisposition="fixed" id="SLn-lX-VAK">
+                                <barButtonItems>
+                                    <barButtonItem tag="5" title="Light Blue" id="Iml-Xr-Oqc">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="afk-II-48e"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                            <barButtonItemGroup customizationDisposition="fixed" id="ycM-SM-jaF">
+                                <barButtonItems>
+                                    <barButtonItem tag="4" title="Emerald" id="khi-sp-n0s">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="em0-cC-Qyo"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                            <barButtonItemGroup customizationDisposition="fixed" id="vXt-sK-HoB">
+                                <barButtonItems>
+                                    <barButtonItem tag="3" title="Rose Pink" id="gDU-2I-WoI">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="jnh-YO-osA"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                            <barButtonItemGroup customizationDisposition="fixed" id="e0K-TX-0WO">
+                                <barButtonItems>
+                                    <barButtonItem tag="2" title="Soft Nude" id="YFI-yC-pes">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="vi2-JD-yRH"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                            <barButtonItemGroup customizationDisposition="fixed" id="Xq9-Oc-hYf">
+                                <barButtonItem key="representativeItem" title="White" id="rVy-Cf-o2A"/>
+                                <barButtonItems>
+                                    <barButtonItem tag="1" title="White" id="583-Af-43Y">
+                                        <connections>
+                                            <action selector="buttonPressed:" destination="XIA-HN-dAz" id="968-TB-X0V"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </barButtonItems>
+                            </barButtonItemGroup>
+                        </centerItemGroups>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="addButton" destination="1DZ-8e-Ggf" id="Nxt-fA-WFe"/>
+                        <outlet property="emeraldButton" destination="khi-sp-n0s" id="H89-cj-Pgs"/>
+                        <outlet property="lightBlueButton" destination="Iml-Xr-Oqc" id="9BM-Ts-l9U"/>
+                        <outlet property="rosePinkButton" destination="gDU-2I-WoI" id="Vaa-9X-qNz"/>
+                        <outlet property="softNudeButton" destination="YFI-yC-pes" id="qcw-Ga-xSx"/>
+                        <outlet property="whiteButton" destination="583-Af-43Y" id="eN7-ou-Rjr"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cBo-XQ-l8d" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="995" y="144"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="WQI-PQ-9N7">
+            <objects>
+                <navigationController id="cL3-49-fqI" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="I3D-Ze-oWU">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <textAttributes key="titleTextAttributes">
+                            <fontDescription key="fontDescription" name="Pacifico-Regular" family="Pacifico" pointSize="24"/>
+                        </textAttributes>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="XIA-HN-dAz" kind="relationship" relationship="rootViewController" id="EyT-Nw-bMT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cIn-8K-9dr" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="145"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

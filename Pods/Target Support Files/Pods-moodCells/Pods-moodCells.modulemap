@@ -1,0 +1,6 @@
+framework module Pods_moodCells {
+  umbrella header "Pods-moodCells-umbrella.h"
+
+  export *
+  module * { export * }
+}
